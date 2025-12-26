@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grandma's Bible Trivia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f9f5ee;
+            padding: 20px;
+        }
+        h1 {
+            color: #6b4f4f;
+        }
+        .question {
+            font-size: 20px;
+            margin: 20px 0;
+        }
+        .button {
+            display: block;
+            margin: 10px auto;
+            padding: 12px 20px;
+            font-size: 18px;
+            background-color: #f0c987;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .button:hover {
+            background-color: #e0b26b;
+        }
+        #finalPicture {
+            display: none;
+            margin-top: 20px;
+            max-width: 80%;
+            border-radius: 10px;
+        }
+        .encouragement {
+            font-size: 18px;
+            color: #4b7b4b;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Grandma's Bible Trivia</h1>
+<div id="quizContainer">
+    <div class="question" id="questionText"></div>
+    <button class="button" id="answer0" onclick="checkAnswer(0)"></button>
+    <button class="button" id="answer1" onclick="checkAnswer(1)"></button>
+    <button class="button" id="answer2" onclick="checkAnswer(2)"></button>
+    <button class="button" id="answer3" onclick="checkAnswer(3)"></button>
+    <div class="encouragement" id="encouragement"></div>
+</div>
+
+<img id="finalPicture" src="grandma.jpg" alt="Congratulations Grandma!">
+
+<script>
+    const questions = [
+        // Level 1
+        {q: "Which prophet married a prostitute as a symbolic act?", a:["Hosea","Jeremiah","Ezekiel","Isaiah"], correct:0},
+        {q: "How many days and nights did it rain during the flood?", a:["30","40","50","60"], correct:1},
+        {q: "Who interpreted King Nebuchadnezzar’s dream of the statue?", a:["Daniel","Joseph","Moses","Elijah"], correct:0},
+
+        // Level 2
+        {q: "In which book do we find the fruit of the Spirit listed?", a:["Galatians","Ephesians","Colossians","Romans"], correct:0},
+        {q: "Which prophet saw dry bones come to life?", a:["Ezekiel","Isaiah","Jeremiah","Elijah"], correct:0},
+        {q: "Which two women helped hide the Israelite spies in Jericho?", a:["Rahab and Deborah","Rahab and Miriam","Rahab and Hannah","Rahab and Esther"], correct:0},
+
+        // Level 3
+        {q: "How old was Abraham when Isaac was born?", a:["75","80","100","120"], correct:2},
+        {q: "Who led the Israelites into the Promised Land after Moses?", a:["Joshua","Caleb","Aaron","Gideon"], correct:0},
+        {q: "How many times did Peter deny Jesus?", a:["2","3","4","5"], correct:1},
+
+        // Level 4
+        {q: "Which judge defeated the Midianites with only 300 men?", a:["Gideon","Samson","Deborah","Ehud"], correct:0},
+        {q: "Who anointed David as king?", a:["Samuel","Nathan","Elijah","Elisha"], correct:0},
+        {q: "Who was thrown into the lions' den?", a:["Daniel","David","Shadrach","Abednego"], correct:0},
+
+        // Level 5
+        {q: "Which king asked God for wisdom instead of wealth?", a:["Solomon","David","Saul","Hezekiah"], correct:0},
+        {q: "Which apostle wrote most of the letters in the New Testament?", a:["Paul","Peter","John","James"], correct:0},
+        {q: "How many plagues did God send on Egypt?", a:["8","9","10","12"], correct:2}
+    ];
+
+    const encouragements = [
+        "You really know your Bible!", 
+        "Amazing! Keep going!", 
+        "Wow, that’s impressive!", 
+        "You’re a Bible master!", 
+        "Great job, Grandma!"
+    ];
+
+    let currentQuestion = 0;
+
+    function showQuestion() {
+        if(currentQuestion >= questions.length){
+            document.getElementById("quizContainer").style.display = "none";
+            document.getElementById("finalPicture").style.display = "block";
+            return;
+        }
+        document.getElementById("questionText").innerText = questions[currentQuestion].q;
+        for(let i=0; i<4; i++){
+            document.getElementById("answer"+i).innerText = questions[currentQuestion].a[i];
+        }
+        document.getElementById("encouragement").innerText = "";
+    }
+
+    function checkAnswer(choice){
+        if(choice === questions[currentQuestion].correct){
+            const msg = encouragements[Math.floor(Math.random()*encouragements.length)];
+            document.getElementById("encouragement").innerText = msg;
+            currentQuestion++;
+            setTimeout(showQuestion, 1000); // show next question after 1 sec
+        } else {
+            alert("Oops! Try again!");
+        }
+    }
+
+    showQuestion();
+</script>
+
+</body>
+</html>
